@@ -36,7 +36,8 @@ public class AuthController {
                         authRequest.getPassword()
                 )
         );
-        //UserDetails userDetails = (UserDetails) authentication.getPrincipal();
+        // eger generateToken methodu string gebul etseydi onu obyekte cevirib UserDetails userDetails = (UserDetails) authentication.getPrincipal();
+        //sonra         String token = jwtTokenProvider.generateToken(userDetails); yazacaqdiq
         String token = jwtTokenProvider.generateToken(authentication);
         return ResponseEntity.ok(new AuthResponse(token));
     }
